@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VGA — Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <img src="https://images.unsplash.com/photo-1520975915818-7f6f3f3b0b7b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="VGA logo">
+      <div class="title">VGA Admin</div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="actions">
+      <button id="signout-btn" class="btn btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:1rem;align-items:start">
+      <section class="panel">
+        <h3 id="form-title">Add new dress</h3>
+        <form id="product-form">
+          <label class="label" for="p-title">Dress name</label>
+          <input id="p-title" class="input" required>
+
+          <label class="label" for="p-price">Price (₹)</label>
+          <input id="p-price" class="input" type="number" min="0" required>
+
+          <label class="label" for="p-category">Category</label>
+          <select id="p-category" class="select">
+            <option value="Casual">Casual</option>
+            <option value="Formal">Formal</option>
+            <option value="Occasion">Occasion</option>
+            <option value="Party">Party</option>
+            <option value="Ethnic">Ethnic</option>
+          </select>
+
+          <label class="label" for="p-stock">Stock count</label>
+          <input id="p-stock" class="input" type="number" min="0" value="0">
+
+          <label class="label" for="p-image">Photo</label>
+          <input id="p-image" class="input" type="file" accept="image/*">
+          <div style="margin-top:.5rem">
+            <img id="p-preview" alt="Preview" class="table-img hidden">
+          </div>
+          <div id="p-upload-error" class="small" style="color:var(--danger);margin-top:.5rem;display:none"></div>
+
+          <div style="display:flex;gap:.5rem;margin-top:.75rem">
+            <button id="submit-btn" class="btn btn-primary">Add dress</button>
+            <button id="cancel-edit" type="button" class="btn btn-ghost hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div class="meta-row" style="margin-bottom:.75rem">
+          <strong>Inventory</strong>
+          <div style="margin-left:auto;color:var(--muted)" id="admin-count">0</div>
+        </div>
+        <table class="table" id="products-table">
+          <thead>
+            <tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+          </thead>
+          <tbody>
+            <!-- rows -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

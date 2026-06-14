@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VGA — Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <img src="https://images.unsplash.com/photo-1520975915818-7f6f3f3b0b7b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="VGA logo">
+      <div class="title">VGA</div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="actions">
+      <div class="search">
+        <label class="sr-only" for="q-shop">Search</label>
+        <input id="q-shop" type="search" placeholder="Search dresses">
+      </div>
+      <button class="btn btn-ghost" aria-label="Cart">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6h15l-1.5 9h-11L6 6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:1rem">
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:1rem">
+      <aside class="sidebar">
+        <h3>Filters</h3>
+        <div style="margin:.5rem 0">
+          <label class="label" for="filter-category">Category</label>
+          <select id="filter-category" class="select">
+            <option value="">All</option>
+            <option value="Casual">Casual</option>
+            <option value="Formal">Formal</option>
+            <option value="Occasion">Occasion</option>
+            <option value="Party">Party</option>
+            <option value="Ethnic">Ethnic</option>
+          </select>
+        </div>
+
+        <div style="margin:.5rem 0">
+          <label class="label">Price range (₹)</label>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <div style="flex:1">
+              <input id="price-range-min" type="range" min="0" max="5000" value="0" style="width:100%">
+              <input id="price-range-max" type="range" min="0" max="5000" value="5000" style="width:100%;margin-top:.25rem">
+            </div>
+            <div style="min-width:110px;text-align:right">
+              <div id="price-range-display">₹0 - ₹5000</div>
+            </div>
+          </div>
+          <!-- Numeric inputs for exact values -->
+          <div style="display:flex;gap:.5rem;margin-top:.5rem">
+            <input id="filter-min" class="input" type="number" min="0" max="5000" value="0" style="flex:1">
+            <input id="filter-max" class="input" type="number" min="0" max="5000" value="5000" style="flex:1">
+          </div>
+        </div>
+
+        <div style="margin:.5rem 0">
+          <label class="label">Sort</label>
+          <select id="sort-by" class="select">
+            <option value="createdAt">Newest First</option>
+            <option value="priceAsc">Price Low to High</option>
+            <option value="priceDesc">Price High to Low</option>
+          </select>
+        </div>
+
+        <div style="margin-top:1rem">
+          <button id="clear-filters" class="btn btn-ghost">Clear filters</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="meta-row" style="margin-bottom:.75rem;align-items:center">
+          <div>
+            <strong id="results-count">0</strong> dresses
+          </div>
+          <div style="margin-left:auto;color:var(--muted)">Live updates from Firestore</div>
+        </div>
+
+        <div id="products-loading" class="center" style="margin-bottom:1rem">
+          <div class="loader" aria-hidden="true"></div>
+          <div class="small" style="color:var(--muted)">Loading...</div>
+        </div>
+        <div id="products-error" class="card hidden" style="margin-bottom:1rem;color:var(--muted)"></div>
+
+        <div class="products-grid" id="products-grid">
+          <!-- Products will be rendered here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <div class="center">© VGA — All rights reserved</div>
+  </footer>
+
+  <script type="module" src="shop.js"></script>
+</body>
+</html>

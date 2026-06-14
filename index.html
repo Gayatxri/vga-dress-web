@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VGA — Dresses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <img src="https://images.unsplash.com/photo-1520975915818-7f6f3f3b0b7b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="VGA logo">
+      <div class="title">VGA</div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="actions">
+      <div class="search">
+        <label class="sr-only" for="q">Search</label>
+        <input id="q" type="search" placeholder="Search dresses">
+      </div>
+      <button class="btn btn-ghost" aria-label="Cart">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6h15l-1.5 9h-11L6 6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <h1>Minimal. Elegant. Everyday dresses.</h1>
+        <p class="small">Handpicked silhouettes in fine fabrics — effortless style for every moment.</p>
+        <div style="margin-top:1rem">
+          <a href="shop.html" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975915818-7f6f3f3b0b7b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Featured dress">
+      </div>
+    </section>
+
+    <section id="featured" class="container">
+      <h2 style="margin:1rem 0">Featured Dresses</h2>
+      <div id="featured-loading" class="center" style="margin-bottom:1rem">
+        <div class="loader" aria-hidden="true"></div>
+        <div class="small text-muted">Loading...</div>
+      </div>
+      <div class="products-grid" id="featured-grid">
+        <!-- Featured products loaded from Firestore -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+      <div class="brand"><div class="title">VGA</div></div>
+      <div style="display:flex;gap:1rem">
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { listenProducts } from './scripts/firebase.js';
+
+    const grid = document.getElementById('featured-grid');
+
+    function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, (c)=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"
+    })[c]); }
+
+    function render(items){
+      const first = items.slice(0,3);
+      if (!first.length) {
+        grid.innerHTML = '<div class="card">No featured dresses yet.</div>';
+        return;
+      }
+      grid.innerHTML = first.map(item => {
+        const img = item.imageBase64 || item.image || 'https://images.unsplash.com/photo-1520975915818-7f6f3f3b0b7b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder';
+        const price = item.price ? `₹${item.price}` : '—';
+        const badge = item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : '';
+        return `
+          <article class="product-card">
+            <div class="product-media"><img src="${img}" alt="${escapeHtml(item.title||'Dress')}"></div>
+            <div>
+              <h3 class="product-title">${escapeHtml(item.title||'Untitled')}</h3>
+              <div class="product-meta"><span class="price">${price}</span>${badge}</div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-add" href="shop.html">Shop</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // show loading until first snapshot arrives
+    const loading = document.getElementById('featured-loading');
+    if (loading) loading.classList.remove('hidden');
+
+    // live listener; shows up to 3 items; hide loading on first update
+    let first = true;
+    listenProducts({}, (items) => {
+      if (first && loading) { loading.classList.add('hidden'); first = false; }
+      render(items);
+    });
+  </script>
+
+</body>
+</html>

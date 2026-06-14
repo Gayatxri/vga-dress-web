@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VGA — Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" style="max-width:420px;margin-top:6rem">
+    <section class="panel">
+      <h3>Admin sign in</h3>
+      <form id="login-form">
+        <label class="label">Email</label>
+        <input id="login-email" class="input" type="email" required>
+
+        <label class="label">Password</label>
+        <input id="login-password" class="input" type="password" required>
+
+        <div style="display:flex;gap:.5rem;margin-top:.75rem">
+          <button class="btn btn-primary">Sign in</button>
+        </div>
+        <div id="login-error" style="color:var(--danger);margin-top:.5rem;display:none"></div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { signIn, onAuthState } from './firebase.js';
+
+    const form = document.getElementById('login-form');
+    const emailEl = document.getElementById('login-email');
+    const passEl = document.getElementById('login-password');
+    const errEl = document.getElementById('login-error');
+
+    // If already signed in, go to admin
+    onAuthState((user)=>{
+      if (user) location.href = 'admin.html';
+    });
+
+    form.addEventListener('submit', async (ev)=>{
+      ev.preventDefault();
+      errEl.style.display = 'none';
+      try {
+        await signIn(emailEl.value.trim(), passEl.value);
+        location.href = 'admin.html';
+      } catch (err) {
+        console.error('login failed', err);
+        errEl.textContent = err && err.message ? err.message : 'Sign in failed';
+        errEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
