@@ -1,24 +1,62 @@
-# VGA — Deployment notes
+# 🛍️ VGA — Dress Shopping Website
 
-## Deploy Firestore composite indexes
+A minimalist dress shopping website built with HTML, CSS, JavaScript and Firebase.
 
-This project includes a `firestore.indexes.json` file at the repository root which defines the composite indexes required for category + price queries.
+🌐 Live Demo: https://vga-dress-web.web.app
 
-Prerequisites:
-- Install the Firebase CLI: `npm install -g firebase-tools`
-- Authenticate: `firebase login`
-- Select your project (optional): `firebase use --add`
+---
 
-To deploy only the Firestore indexes defined in `firestore.indexes.json`:
+## ✨ Features
 
-```bash
+- 🎨 Minimalist elegant design
+- 🔥 Firebase Firestore real-time database
+- 📸 Dress photo upload
+- 🛒 Shop page with category and price filters
+- ⚙️ Admin panel to add, edit, delete dresses
+- 🔐 Firebase Authentication for admin login
+- 📱 Mobile responsive design
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML + CSS | Frontend design |
+| JavaScript | Logic and interactivity |
+| Firebase Firestore | Database |
+| Firebase Auth | Admin login |
+| Firebase Hosting | Live deployment |
+
+---
+
+## 📄 Pages
+
+| Page | Description |
+|---|---|
+| index.html | Home page |
+| shop.html | Shop with filters |
+| admin.html | Admin panel |
+| login.html | Admin login |
+
+---
+
+## 🚀 Deployment
+
+Deploy Firestore indexes:
 firebase deploy --only firestore:indexes
-```
 
-To run a full deploy (indexes, storage rules, hosting), you can use the provided `deploy.sh` script.
+Deploy hosting:
+firebase deploy --only hosting
 
-Make the script executable if needed:
+Full deploy:
+./deploy.sh
 
-```bash
-chmod +x deploy.sh
-```
+---
+
+## 👩‍💻 Built by
+
+Gayatri — Fresher | Data Science and AI Enthusiast
+
+GitHub: https://github.com/Gayatxri
+Live: https://vga-dress-web.web.app
